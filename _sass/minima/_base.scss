@@ -1,254 +1,387 @@
-/**
- * Reset some basic elements
- */
-body, h1, h2, h3, h4, h5, h6,
-p, blockquote, pre, hr,
-dl, dd, ol, ul, figure {
-  margin: 0;
-  padding: 0;
+// Day and night tokens from the Riley Ramone style guide.
+@mixin ramone-day {
+  --bg: #ffab40;
+  --card: #ffe7ca;
+  --text: #4c3821;
+  --reading: #4c3821;
+  --accent: #4c3821;
+  --on-accent: #ffab40;
+  --press: #2e2114;
+  --on-press: #ffab40;
+  --line: #df963a;
+  --well: #ffe7ca;
+  --well-border: #4c3821;
+  --focus: #2e2114;
+  --card-hot: #ffecd5;
 }
 
+@mixin ramone-night {
+  --bg: #2e2114;
+  --card: #4c3821;
+  --text: #ffab40;
+  --reading: #ffe7ca;
+  --accent: #ffab40;
+  --on-accent: #2e2114;
+  --press: #ffe7ca;
+  --on-press: #2e2114;
+  --line: #ffe7ca;
+  --well: #4c3821;
+  --well-border: #ffab40;
+  --focus: #ffe7ca;
+  --card-hot: #694a26;
+}
 
+:root,
+:root[data-theme="light"] {
+  @include ramone-day;
+}
 
-/**
- * Basic styling
- */
+:root[data-theme="dark"] {
+  @include ramone-night;
+}
+
+// No-JS fallback: follow the system when nobody has set data-theme.
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include ramone-night;
+  }
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: Literata;
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("fonts/literata-latin.woff2") format("woff2");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scrollbar-color: var(--accent) var(--bg);
+}
+
 body {
-  font: $base-font-weight #{$base-font-size}/#{$base-line-height} $base-font-family;
-  color: $text-color;
-  background-color: $background-color;
-  -webkit-text-size-adjust: 100%;
-  -webkit-font-feature-settings: "kern" 1;
-     -moz-font-feature-settings: "kern" 1;
-       -o-font-feature-settings: "kern" 1;
-          font-feature-settings: "kern" 1;
-  font-kerning: normal;
-  display: flex;
+  margin: 0;
   min-height: 100vh;
+  display: flex;
   flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Literata, serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.55;
+  text-rendering: optimizeLegibility;
+  transition: background-color 160ms linear, color 160ms linear;
 }
 
-
-
-/**
- * Set `margin-bottom` to maintain vertical rhythm
- */
-h1, h2, h3, h4, h5, h6,
-p, blockquote, pre,
-ul, ol, dl, figure,
-%vertical-rhythm {
-  margin-bottom: calc(#{$spacing-unit} / 2);
-}
-
-
-
-/**
- * `main` element
- */
 main {
-  display: block; /* Default value of `display` of `main` element is 'inline' in IE 11. */
+  display: block;
+  flex: 1;
 }
 
+:focus {
+  outline: none;
+}
 
+:focus-visible {
+  outline: 2px dashed var(--focus);
+  outline-offset: 2px;
+}
 
-/**
- * Images
- */
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+p,
+ul,
+ol,
+dl,
+blockquote,
+pre,
+table,
+figure {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+small {
+  font-size: 1rem;
+}
+
 img {
   max-width: 100%;
+  height: auto;
   vertical-align: middle;
 }
 
-
-
-/**
- * Figures
- */
-figure > img {
-  display: block;
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2rem 0;
 }
 
-figcaption {
-  font-size: $small-font-size;
-}
-
-
-
-/**
- * Lists
- */
-ul, ol {
-  margin-left: $spacing-unit;
-}
-
-li {
-  > ul,
-  > ol {
-    margin-bottom: 0;
-  }
-}
-
-
-
-/**
- * Headings
- */
-h1, h2, h3, h4, h5, h6 {
-  font-weight: $base-font-weight;
-}
-
-
-
-/**
- * Links
- */
 a {
-  color: $brand-color;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  text-decoration-thickness: 1px;
+}
+
+a:visited {
+  color: var(--text);
+}
+
+a:hover {
+  color: var(--press);
+}
+
+.kicker {
+  margin: 0;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
   text-decoration: none;
-
-  &:visited {
-    color: darken($brand-color, 15%);
-  }
-
-  &:hover {
-    color: $text-color;
-    text-decoration: underline;
-  }
-
-  .social-media-list &:hover {
-    text-decoration: none;
-
-    .username {
-      text-decoration: underline;
-    }
-  }
+  text-transform: none;
+  transition: background-color 160ms linear, color 160ms linear, border-color 160ms linear;
 }
 
+.pill:visited {
+  color: var(--text);
+}
 
-/**
- * Blockquotes
- */
-blockquote {
-  color: $grey-color;
-  border-left: 4px solid $grey-color-light;
-  padding-left: calc(#{$spacing-unit} / 2);
-  @include relative-font-size(1.125);
-  letter-spacing: -1px;
+.pill:hover {
+  background: #{"color-mix(in srgb, var(--text) 8%, var(--bg))"};
+  color: var(--text);
+}
+
+.pill:active {
+  background: #{"color-mix(in srgb, var(--text) 16%, var(--bg))"};
+  color: var(--text);
+}
+
+.pill[aria-current="page"] {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.pill[aria-current="page"]:visited {
+  color: var(--on-accent);
+}
+
+.pill[aria-current="page"]:hover,
+.pill[aria-current="page"]:active {
+  background: var(--press);
+  color: var(--on-press);
+}
+
+.prose {
+  max-width: 68ch;
+  font-family: Literata, serif;
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--text);
+}
+
+.prose h2 {
+  margin-top: 2rem;
+  font-size: 2rem;
+}
+
+.prose h3 {
+  margin-top: 1.75rem;
+  font-size: 1.5rem;
+}
+
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin-top: 1.5rem;
+  font-size: 1.25rem;
+}
+
+.prose a,
+.prose a:visited {
+  color: var(--text);
+}
+
+.prose a:hover {
+  color: var(--press);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+}
+
+.prose li > ul,
+.prose li > ol {
+  margin-bottom: 0;
+}
+
+.prose img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 20px;
+}
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding-left: 1.25rem;
+  border-left: 4px solid var(--line);
+  color: var(--text);
   font-style: italic;
-
-  > :last-child {
-    margin-bottom: 0;
-  }
 }
 
-
-
-/**
- * Code formatting
- */
-pre,
-code {
-  @include relative-font-size(0.9375);
-  border: 1px solid $grey-color-light;
-  border-radius: 3px;
-  background-color: #eef;
+.prose blockquote > :last-child {
+  margin-bottom: 0;
 }
 
-code {
-  padding: 1px 5px;
-}
-
-pre {
-  padding: 8px 12px;
-  overflow-x: auto;
-
-  > code {
-    border: 0;
-    padding-right: 0;
-    padding-left: 0;
-  }
-}
-
-
-
-/**
- * Wrapper
- */
-.wrapper {
-  max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit} * 2));
-  max-width:         calc(#{$content-width} - (#{$spacing-unit} * 2));
-  margin-right: auto;
-  margin-left: auto;
-  padding-right: $spacing-unit;
-  padding-left: $spacing-unit;
-  @extend %clearfix;
-
-  @include media-query($on-laptop) {
-    max-width: -webkit-calc(#{$content-width} - (#{$spacing-unit}));
-    max-width:         calc(#{$content-width} - (#{$spacing-unit}));
-    padding-right: calc(#{$spacing-unit} / 2);
-    padding-left: calc(#{$spacing-unit} / 2);
-  }
-}
-
-
-
-/**
- * Clearfix
- */
-%clearfix:after {
-  content: "";
-  display: table;
-  clear: both;
-}
-
-
-
-/**
- * Icons
- */
-
-.svg-icon {
-    width: 16px;
-    height: 16px;
-    display: inline-block;
-    fill: #{$grey-color};
-    padding-right: 5px;
-    vertical-align: text-top;
-}
-
-.social-media-list {
-  li + li {
-    padding-top: 5px;
-  }
-}
-
-
-
-/**
- * Tables
- */
-table {
-  margin-bottom: $spacing-unit;
+.prose table {
   width: 100%;
-  text-align: $table-text-align;
-  color: lighten($text-color, 18%);
-  border-collapse: collapse;
-  border: 1px solid $grey-color-light;
-  tr {
-    &:nth-child(even) {
-      background-color: lighten($grey-color-light, 6%);
-    }
-  }
-  th, td {
-    padding: (calc(#{$spacing-unit} / 3)) (calc(#{$spacing-unit} / 2));
-  }
-  th {
-    background-color: lighten($grey-color-light, 3%);
-    border: 1px solid darken($grey-color-light, 4%);
-    border-bottom-color: darken($grey-color-light, 12%);
-  }
-  td {
-    border: 1px solid $grey-color-light;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card);
+  color: var(--reading);
+  border-radius: 20px;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.prose th,
+.prose td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 500;
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose code,
+.prose pre {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  font-variant-ligatures: none;
+  overflow-wrap: normal;
+}
+
+.prose :not(pre) > code {
+  padding: 0.1em 0.4em;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--reading);
+}
+
+.prose pre,
+.prose .highlight {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  background: var(--card);
+  color: var(--reading);
+  overflow-x: auto;
+}
+
+.prose .highlight pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+}
+
+.prose pre code {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.prose figcaption {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
   }
 }
