@@ -123,15 +123,19 @@
   padding: 2.5rem 1.25rem 2rem;
 }
 
-.capsule {
+.hero-r {
   position: absolute;
-  top: -3rem;
-  right: -4.75rem;
-  width: 7.5rem;
-  height: 12rem;
-  border-radius: 999px;
-  background: var(--accent);
+  top: 0.5rem;
+  right: -2.5rem;
+  color: var(--accent);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-size: 13rem;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
   pointer-events: none;
+  user-select: none;
 }
 
 .hero-copy {
@@ -311,12 +315,11 @@
     padding: 4rem 4rem 4.5rem;
   }
 
-  .capsule {
-    top: -24px;
-    right: -150px;
-    width: 280px;
-    height: 460px;
-    border-radius: 140px;
+  .hero-r {
+    top: 50%;
+    right: -1.5rem;
+    font-size: 24rem;
+    transform: translateY(-50%);
   }
 
   .hero-copy {
@@ -353,12 +356,9 @@
     padding: 4.5rem 5.5rem 5rem;
   }
 
-  .capsule {
-    top: -36px;
-    right: -300px;
-    width: 520px;
-    height: 760px;
-    border-radius: 260px;
+  .hero-r {
+    right: -2.5rem;
+    font-size: 40rem;
   }
 
   .hero-copy {
