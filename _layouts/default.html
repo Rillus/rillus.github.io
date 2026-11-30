@@ -8,12 +8,36 @@
     {%- include header.html -%}
 
     <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
+      {{ content }}
     </main>
 
     {%- include footer.html -%}
+
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var button = document.querySelector("[data-theme-toggle]");
+        if (!button) return;
+
+        function theme() {
+          return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        }
+
+        function paint() {
+          var dark = theme() === "dark";
+          button.setAttribute("aria-pressed", dark ? "true" : "false");
+          button.setAttribute("aria-label", dark ? "Switch to day" : "Switch to night");
+        }
+
+        paint();
+        button.addEventListener("click", function () {
+          var next = theme() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try { localStorage.setItem("theme", next); } catch (e) {}
+          paint();
+        });
+      })();
+    </script>
 
   </body>
 

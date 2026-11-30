@@ -1,13 +1,15 @@
 ---
 layout: default
 ---
-<article class="post">
+<article class="sheet-page">
 
   <header class="post-header">
-    <h1 class="post-title">{{ page.title | escape }}</h1>
+    {%- if page.title -%}
+      <h1 class="post-title">{{ page.title | escape }}</h1>
+    {%- endif -%}
   </header>
 
-  <div class="post-content">
+  <div class="post-content prose">
     {{ content }}
   </div>
 

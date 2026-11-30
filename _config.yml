@@ -11,3 +11,31 @@ minima:
     - { platform: github,  user_url: "https://github.com/rillus" }
     - { platform: mastodon, user_url: "https://indieweb.social/@riley" }
     - { platform: twitter, user_url: "https://twitter.com/rillus" }
+
+# GitHub Pages applies jekyll-default-layout, which this local Jekyll does not
+# load. These defaults match that plugin so every post and page receives a layout.
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+
+# Replaces Jekyll's default exclude list, so the previous entries stay here.
+# vendor is excluded so the bundled gems are not copied into the site.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - .bundle
+  - script
