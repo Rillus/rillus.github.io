@@ -109,6 +109,21 @@ if File.file?(css_path)
   check(failures, "day and night tokens are both present") do
     flat.include?("--bg:#ffab40") && flat.include?("--bg:#2e2114") && flat.include?("--card-hot:#694a26")
   end
+  check(failures, "code, kbd, and samp use a monospace stack") do
+    css.match?(/ui-monospace,\s*"SF Mono",\s*SFMono-Regular,\s*Menlo,\s*Consolas,\s*"Liberation Mono",\s*monospace/) &&
+      css.match?(/kbd\s*,/) &&
+      css.match?(/samp\s*[,{]/)
+  end
+  check(failures, "code is about 0.9em and blocks stay at least 15px") do
+    css.match?(/font-size:\s*0?\.9em/) &&
+      css.match?(/max\(\s*0?\.9em,\s*15px\s*\)/)
+  end
+  check(failures, "pre blocks scroll inside the wash sheet") do
+    css.include?("min-width: 0") &&
+      css.match?(/white-space:\s*pre\s*;/) &&
+      css.match?(/\.prose pre[\s\S]*?overflow-x:\s*auto/) &&
+      css.match?(/\.prose \.highlight > pre[\s\S]*?overflow:\s*visible/)
+  end
 end
 
 {
