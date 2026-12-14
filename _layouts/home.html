@@ -6,37 +6,29 @@ layout: default
   {%- if page.url == "/" or page.url == "/index.html" -%}
     <section class="hero">
       <span class="hero-r">
-        <span class="hero-seal-size hero-seal-size-320">
           <picture class="hero-seal hero-seal-day">
+            <source media="(max-width: 767px)" srcset="{{ "/assets/seal/mark-small-colour.svg" | relative_url }}">
+            <source media="(max-width: 1023px)" type="image/webp" srcset="{{ "/assets/seal/seal-240@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-240@2x.webp" | relative_url }} 2x">
+            <source media="(max-width: 1023px)" srcset="{{ "/assets/seal/seal-240@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-240@2x.png" | relative_url }} 2x">
             <source type="image/webp" srcset="{{ "/assets/seal/seal-320@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-320@2x.webp" | relative_url }} 2x">
             <img src="{{ "/assets/seal/seal-320@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-320@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-320@2x.png" | relative_url }} 2x"
-            width="320" height="320" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
+                 width="320" height="320" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
           </picture>
           <picture class="hero-seal hero-seal-night">
+            <source media="(max-width: 767px)" srcset="{{ "/assets/seal/mark-small-night.svg" | relative_url }}">
+            <source media="(max-width: 1023px)" type="image/webp" srcset="{{ "/assets/seal/seal-night-240@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-night-240@2x.webp" | relative_url }} 2x">
+            <source media="(max-width: 1023px)" srcset="{{ "/assets/seal/seal-night-240@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-night-240@2x.png" | relative_url }} 2x">
             <source type="image/webp" srcset="{{ "/assets/seal/seal-night-320@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-night-320@2x.webp" | relative_url }} 2x">
             <img src="{{ "/assets/seal/seal-night-320@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-night-320@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-night-320@2x.png" | relative_url }} 2x"
-            width="320" height="320" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
+                 width="320" height="320" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
           </picture>
-        </span>
-        <span class="hero-seal-size hero-seal-size-240">
-          <picture class="hero-seal hero-seal-day">
-            <source type="image/webp" srcset="{{ "/assets/seal/seal-240@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-240@2x.webp" | relative_url }} 2x">
-            <img src="{{ "/assets/seal/seal-240@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-240@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-240@2x.png" | relative_url }} 2x"
-            width="240" height="240" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
-          </picture>
-          <picture class="hero-seal hero-seal-night">
-            <source type="image/webp" srcset="{{ "/assets/seal/seal-night-240@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-night-240@2x.webp" | relative_url }} 2x">
-            <img src="{{ "/assets/seal/seal-night-240@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-night-240@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-night-240@2x.png" | relative_url }} 2x"
-            width="240" height="240" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
-          </picture>
-        </span>
-              </span>
+      </span>
       <div class="hero-copy">
         <p class="kicker">ramone.co</p>
         {%- assign name = site.title | strip | split: " " -%}
         <h1 class="wordmark">{{ name[0] | escape }}<br>{{ name[1] | escape }}</h1>
         {%- if site.description -%}
-            <p class="lede">{{ site.description | escape }}</p>
+          <p class="lede">{{ site.description | escape }}</p>
         {%- endif -%}
       </div>
     </section>

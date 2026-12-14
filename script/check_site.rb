@@ -56,7 +56,7 @@ if File.file?(index_path)
     index.include?("make some of the contents of my brain useful")
   end
   check(failures, "favicon is linked") do
-    index.include?('rel="icon"') && index.include?("image/svg+xml") && index.include?("/assets/favicon.svg")
+    index.include?('rel="icon"') && index.include?("image/svg+xml") && index.include?('href="/favicon.svg"')
   end
   check(failures, "seo and feed tags remain") do
     index.include?("Jekyll SEO tag") && index.include?("feed.xml")
@@ -135,7 +135,7 @@ end
   "pareto" => File.join(site, "2026", "08", "01", "practical-pareto-principle.html"),
   "software" => File.join(site, "Software.html"),
   "feed" => File.join(site, "feed.xml"),
-  "favicon" => File.join(site, "assets", "favicon.svg"),
+  "favicon" => File.join(site, "favicon.svg"),
   "bricolage" => File.join(site, "assets", "fonts", "bricolage-grotesque-latin.woff2"),
   "literata" => File.join(site, "assets", "fonts", "literata-latin.woff2"),
   "cname" => File.join(site, "CNAME"),
