@@ -123,19 +123,57 @@
   padding: 2.5rem 1.25rem 2rem;
 }
 
+// Kestrel seal in place of the giant R. Never drawn below 240px wide.
 .hero-r {
   position: absolute;
   top: 0.5rem;
-  right: -2.5rem;
-  color: var(--accent);
-  font-family: "Bricolage Grotesque", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 800;
-  font-size: 13rem;
-  line-height: 0.8;
-  letter-spacing: -0.05em;
+  right: 0.5rem;
+  display: block;
+  width: 240px;
+  height: 240px;
   pointer-events: none;
   user-select: none;
+}
+
+.hero-seal-size,
+.hero-seal {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-r img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+// The 240 set below 720px, the 320 set from 720px up.
+.hero-seal-size-320 {
+  display: none;
+}
+
+// Night seal follows the site theme (data-theme), not only the system setting.
+.hero-seal-night {
+  display: none;
+}
+
+:root[data-theme="dark"] .hero-seal-day {
+  display: none;
+}
+
+:root[data-theme="dark"] .hero-seal-night {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .hero-seal-day {
+    display: none;
+  }
+
+  :root:not([data-theme]) .hero-seal-night {
+    display: block;
+  }
 }
 
 .hero-copy {
@@ -316,10 +354,21 @@
   }
 
   .hero-r {
+    position: absolute;
     top: 50%;
-    right: -1.5rem;
-    font-size: 24rem;
+    right: 1.5rem;
+    width: 280px;
+    height: 280px;
+    margin: 0;
     transform: translateY(-50%);
+  }
+
+  .hero-seal-size-240 {
+    display: none;
+  }
+
+  .hero-seal-size-320 {
+    display: block;
   }
 
   .hero-copy {
@@ -357,8 +406,9 @@
   }
 
   .hero-r {
-    right: -2.5rem;
-    font-size: 40rem;
+    right: 3rem;
+    width: 320px;
+    height: 320px;
   }
 
   .hero-copy {

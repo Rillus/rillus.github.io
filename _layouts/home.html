@@ -5,13 +5,38 @@ layout: default
 <div class="home">
   {%- if page.url == "/" or page.url == "/index.html" -%}
     <section class="hero">
-      <span class="hero-r" aria-hidden="true">R</span>
+      <span class="hero-r">
+        <span class="hero-seal-size hero-seal-size-320">
+          <picture class="hero-seal hero-seal-day">
+            <source type="image/webp" srcset="{{ "/assets/seal/seal-320@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-320@2x.webp" | relative_url }} 2x">
+            <img src="{{ "/assets/seal/seal-320@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-320@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-320@2x.png" | relative_url }} 2x"
+            width="320" height="320" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
+          </picture>
+          <picture class="hero-seal hero-seal-night">
+            <source type="image/webp" srcset="{{ "/assets/seal/seal-night-320@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-night-320@2x.webp" | relative_url }} 2x">
+            <img src="{{ "/assets/seal/seal-night-320@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-night-320@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-night-320@2x.png" | relative_url }} 2x"
+            width="320" height="320" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
+          </picture>
+        </span>
+        <span class="hero-seal-size hero-seal-size-240">
+          <picture class="hero-seal hero-seal-day">
+            <source type="image/webp" srcset="{{ "/assets/seal/seal-240@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-240@2x.webp" | relative_url }} 2x">
+            <img src="{{ "/assets/seal/seal-240@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-240@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-240@2x.png" | relative_url }} 2x"
+            width="240" height="240" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
+          </picture>
+          <picture class="hero-seal hero-seal-night">
+            <source type="image/webp" srcset="{{ "/assets/seal/seal-night-240@1x.webp" | relative_url }} 1x, {{ "/assets/seal/seal-night-240@2x.webp" | relative_url }} 2x">
+            <img src="{{ "/assets/seal/seal-night-240@1x.png" | relative_url }}" srcset="{{ "/assets/seal/seal-night-240@1x.png" | relative_url }} 1x, {{ "/assets/seal/seal-night-240@2x.png" | relative_url }} 2x"
+            width="240" height="240" alt="Riley Ramone seal: a kestrel with a ukulele and oak branch">
+          </picture>
+        </span>
+              </span>
       <div class="hero-copy">
         <p class="kicker">ramone.co</p>
         {%- assign name = site.title | strip | split: " " -%}
         <h1 class="wordmark">{{ name[0] | escape }}<br>{{ name[1] | escape }}</h1>
         {%- if site.description -%}
-          <p class="lede">{{ site.description | escape }}</p>
+            <p class="lede">{{ site.description | escape }}</p>
         {%- endif -%}
       </div>
     </section>
@@ -32,14 +57,14 @@ layout: default
         {%- for post in site.posts -%}
         <li>
           {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-          <p class="kicker">
+            <p class="kicker">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_format }}</time>
-          </p>
-          <h3>
+            </p>
+            <h3>
             <a class="post-link" href="{{ post.url | relative_url }}">
               {{ post.title | escape }}
             </a>
-          </h3>
+            </h3>
           {%- if site.show_excerpts -%}
             <div class="post-excerpt">
               {{ post.excerpt }}
